@@ -197,6 +197,18 @@ await check('自动发现能找到 wc2', async () => {
   assert.ok(found.some((item) => item.path.toLowerCase() === wc2.toLowerCase()))
 })
 
+await check('更新到指定历史版本', async () => {
+  const history = await core.getLog(wc, { limit: 20 })
+  const oldest = Math.min.apply(null, history.entries.map((entry) => entry.revision))
+  const target = oldest + 1
+  const result = await core.update(wc, { revision: target })
+  assert.equal(result.revision, target)
+  const info = await core.getInfo(wc)
+  assert.equal(info.revision, target)
+  const back = await core.update(wc)
+  assert.ok(back.revision > target)
+})
+
 await check('移除工作副本只影响配置', async () => {
   const result = await core.removeWorkingCopy(wc)
   assert.equal(result.removed, wc)

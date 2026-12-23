@@ -268,6 +268,7 @@ window.__ModuleLoader__.load({
       try {
         response = await fetch(API + path, {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(body || {}),
         })
@@ -781,6 +782,22 @@ window.__ModuleLoader__.load({
         })
       }
 
+      function askUpdateToRevision(entry) {
+        setConfirm({
+          title: '更新到 r' + entry.revision,
+          body: '将把「' + current.name + '」工作副本更新到历史版本 r' + entry.revision + '（不是最新版本）。本地未提交的修改会保留，冲突会被标记。',
+          okLabel: '更新到此版本',
+          onOk: async () => {
+            const result = await perform('正在更新到 r' + entry.revision + '…', () => api('/update', { wc: currentPath, revision: entry.revision }))
+            if (!result) return false
+            notify('已更新到 r' + (result.revision != null ? result.revision : entry.revision) + (result.conflicts ? '，发现 ' + result.conflicts + ' 个冲突' : ''), result.conflicts ? 'warn' : 'ok')
+            setSelected({})
+            await refreshAll()
+            return true
+          },
+        })
+      }
+
       function askRevert() {
         const paths = selectedEntries.filter((entry) => entry.item !== 'unversioned').map((entry) => entry.path)
         if (!paths.length) {
@@ -984,6 +1001,7 @@ window.__ModuleLoader__.load({
               detail: detail,
               onSelectDetail: setDetail,
               onRevisionDiff: (entry) => openDiff({ title: 'r' + entry.revision + ' 的改动', body: { revision: entry.revision } }),
+            onUpdateToRevision: askUpdateToRevision,
               onPathDiff: (entry, item) => openDiff({
                 title: 'r' + entry.revision + ' · ' + item.path,
                 body: { revision: entry.revision, path: item.path },
@@ -1119,6 +1137,7 @@ window.__ModuleLoader__.load({
           h('div', { className: 'svn-side-title' }, 'svn.exe'),
           h('div', { className: 'svn-hint', style: { wordBreak: 'break-all' } }, state && state.svnPath ? state.svnPath : '-'),
           h('div', { className: 'svn-hint', style: { marginTop: 6 } }, 'Agent 工具：svn_status / svn_log / svn_diff / svn_blame'),
+          h('div', { className: 'svn-hint', style: { marginTop: 6 } }, 'dsh-svn v' + (state && state.version ? state.version : '0.2.0')),
         ),
       )
     }
@@ -1329,6 +1348,7 @@ window.__ModuleLoader__.load({
             detail ? h(CommitDetail, {
               entry: detail,
               onRevisionDiff: props.onRevisionDiff,
+              onUpdateToRevision: props.onUpdateToRevision,
               onPathDiff: props.onPathDiff,
               onPathBlame: props.onPathBlame,
               onBlameLatest: props.onBlameLatest,
@@ -1352,6 +1372,10 @@ window.__ModuleLoader__.load({
               type: 'button', className: 'svn-btn small', title: '复制版本号',
               onClick: () => copyText(String(entry.revision)),
             }, '复制版本'),
+            h('button', {
+              type: 'button', className: 'svn-btn small', title: '把工作副本更新到这个历史版本',
+              onClick: () => props.onUpdateToRevision(entry),
+            }, '更新到此版本'),
             h('button', { type: 'button', className: 'svn-btn small primary', onClick: () => props.onRevisionDiff(entry) }, '查看此版本差异'),
           ),
         ),

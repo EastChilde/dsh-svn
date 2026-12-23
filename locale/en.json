@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH SVN",
+    "description": "TortoiseSVN-style SVN panel for DeepSeek Harness. Inspect working-copy changes, browse commit history, view revision diffs, run line-by-line blame, update the working copy, commit, and resolve conflicts. Includes five read-only agent tools: svn_info, svn_status, svn_log, svn_diff and svn_blame. Open it from the SVN button in the session header, the SVN tab in the right sidebar, or Settings → SVN version control."
+  }
+}

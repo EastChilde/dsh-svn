@@ -1,6 +1,6 @@
 {
   "name": "dsh-svn",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DeepSeek Harness 的 TortoiseSVN 风格 SVN 管理面板：更改、提交历史、版本差异、blame，含 5 个只读 Agent 工具",
   "keywords": [
     "dsh",
@@ -19,10 +19,15 @@
     "javascript"
   ],
   "type": "module",
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
@@ -30,7 +35,10 @@
     "client",
     "cordis.patch.yml",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
+    "locale",
+    "icon.svg",
     "docs",
     "test"
   ],

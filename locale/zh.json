@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH SVN 版本控制",
+    "description": "DeepSeek Harness 的 TortoiseSVN 风格 SVN 面板：查看工作副本更改、提交历史、版本差异、逐行溯源，支持更新、提交、冲突处理与更新到历史版本，并带 5 个只读 Agent 工具（svn_info / svn_status / svn_log / svn_diff / svn_blame）。入口：会话头部「SVN」按钮、右侧栏「SVN」标签，或设置 → SVN 版本控制。"
+  }
+}

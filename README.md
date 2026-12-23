@@ -8,7 +8,7 @@
 
 - 服务端：Cordis 插件 + 宿主 `webServer` 路由 + 5 个只读 Agent 工具
 - 浏览器端：`window.__ModuleLoader__` 客户端插件，React + 纯 DOM，无构建步骤
-- 已在 DSH `desktop` profile 实测通过
+- 当前版本 v0.2.0，基于 DSH 0.3.0-rc.4 验证（`engines.dsh: ^0.3.0-rc.4`）
 
 ![更改视图](docs/changes.png)
 
@@ -26,6 +26,7 @@
 - 版本号、作者、时间、提交信息、改动文件数
 - 按作者 / 关键词 / 路径 / 日期区间过滤，分页加载更早提交
 - 提交详情：完整提交信息、改动路径清单、复制版本号、查看整版差异
+- 「更新到此版本」：把工作副本更新到选中的历史 revision（会确认，冲突会被标记）
 - 点击单个改动路径 → 只看该文件在此版本中的差异；`溯` → 按该版本溯源
 
 ![历史视图](docs/history.png)
@@ -49,7 +50,7 @@
 
 **写操作**
 
-- 更新（`svn update --accept postpone`，冲突会被标记出来）
+- 更新（`svn update --accept postpone`，冲突会被标记出来；可更新到最新，也可在历史里更新到指定版本）
 - 提交（提交信息以 UTF-8 写入，Windows 下不再乱码）
 - 还原（`svn revert -R`）、纳入（`svn add`）、删除（`svn delete`）
 - 解决冲突（保留工作副本 / 我的版本 / 仓库版本 / BASE）
@@ -158,13 +159,21 @@ dsh plugin --profile desktop add link:D:\path\to\dsh-svn
 | `/add`、`/delete`、`/resolve`、`/cleanup` | 纳入 / 删除 / 解决冲突 / 清理 |
 | `/reload` | 热重载服务端 `core.js`（开发用） |
 
+## 版本与兼容
+
+- 当前版本 **v0.2.0**（2026-12-23），变更记录见 [CHANGELOG.md](CHANGELOG.md)
+- 适配 **DSH 0.3.0-rc.4**，`engines.dsh` 为 `^0.3.0-rc.4`（React 19 客户端）
+- DSH 0.3 的 `webServer` 路由默认要求认证：插件路由显式声明 `auth: 'required'`，客户端 fetch 使用同源凭据
+- `svn_*` Agent 工具通过 DSH 的 `defineTool` 注册；link/junction 安装时从 Electron `resourcesPath` 解析 SDK
+- Plugin Manager 展示信息：`locale/en.json`、`locale/zh.json` 与 `icon.svg`
+
 ## 开发与测试
 
 ```bash
 cd dsh-svn
 node test/setup-fixture.mjs   # 重建本地 SVN fixture（repo + wc + wc2，含冲突/缺失/未纳入）
-node test/smoke.mjs           # 核心逻辑测试（21 项）
-node test/http.mjs            # HTTP 接口测试（需宿主在跑；可用 DSH_SVN_BASE 指定地址）
+node test/smoke.mjs           # 核心逻辑测试（24 项）
+node test/http.mjs            # HTTP 接口测试（19 项，需宿主在跑；可用 DSH_SVN_BASE 指定地址）
 ```
 
 如果 `svn.exe` / `svnadmin.exe` 不在 TortoiseSVN 默认安装位置，用 `DSH_SVN_PATH` 指向 `svn.exe`（`svnadmin.exe` 默认取同目录，也可用 `DSH_SVN_ADMIN` 单独指定）。
@@ -185,6 +194,8 @@ dsh-svn/
   lib/xml.js       极简 XML 解析器（只服务 svn --xml）
   lib/tools.js     5 个只读 Agent 工具
   client/client.js 浏览器端：侧栏标签 + 全屏面板 + 弹窗
+  locale/          Plugin Manager 展示标题与描述
+  icon.svg         插件图标
   test/            fixture、冒烟测试、HTTP 测试
   docs/            截图
 ```

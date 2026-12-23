@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="DSH SVN">
+  <path d="M10 9.5v17" stroke="#4d6bfe" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <circle cx="10" cy="9.5" r="3.2" fill="#4d6bfe"/>
+  <circle cx="10" cy="18" r="3.2" fill="#4d6bfe"/>
+  <circle cx="10" cy="26.5" r="3.2" fill="#4d6bfe"/>
+  <path d="M10 18h8.2a4.3 4.3 0 0 1 4.3 4.3v2.2" stroke="#2f9e68" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <circle cx="22.5" cy="26.5" r="3.2" fill="#2f9e68"/>
+</svg>
